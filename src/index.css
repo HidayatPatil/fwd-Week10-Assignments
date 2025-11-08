@@ -1,0 +1,319 @@
+body {
+  margin: 0;
+}
+
+.app_body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+}
+
+.header {
+  background-color: rgb(230, 197, 155);
+  padding: 16px;
+}
+
+.header h1 {
+  text-align: center;
+  margin: 24px 0;
+}
+
+.header_actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 32px;
+}
+
+.all_books_section {
+  height: 100%;
+}
+
+.loan_title {
+  margin: 0;
+}
+
+.page_switch_button {
+  background-color: #1f1e1e;
+  font-size: 16px;
+  color: white;
+  padding: 0 32px;
+  border: 1px solid gray;
+  border-radius: 8px;
+  height: 50px;
+  width: 200px;
+}
+
+.book_filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.selection_field {
+  width: 208px;
+  height: 32px;
+  padding: 4px 12px;
+}
+
+.book_listing {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 1em 2em;
+}
+
+.loan_management {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 1em 2em;
+}
+
+.add_card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.edit_card {
+  width: 200px;
+}
+
+.add_card_edit,
+.add_card_delete {
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 8px;
+}
+
+.add_card_edit {
+  width: 100%;
+  background-color: rgb(15, 91, 222);
+}
+
+.add_card_delete {
+  background-color: #c22020;
+}
+
+/* show disabled cursor and reduced opacity when edit/delete buttons are disabled */
+.add_card_edit:disabled,
+.add_card_delete:disabled,
+.btn-modal:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.listing_container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 20px;
+  flex: 1 1 auto;
+}
+
+.book_container {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden; /* optional, keeps children inside */
+}
+
+.catalog_book {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative; /* anchor for absolute children */
+  width: 196px;
+  height: 296px;
+  border: 2px solid rgb(32, 32, 32);
+  border-radius: 8px;
+  overflow: hidden; /* optional, keeps children inside */
+}
+
+.catalog_book_selection {
+  /* background: rgb(212, 212, 212); */
+  width: 192px;
+  height: 292px;
+  border: 4px solid red;
+}
+
+.loan_status {
+  width: 100%;
+  text-align: center;
+  background-color: #20aac2;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  border-bottom: 2px solid black;
+
+  h4 {
+    margin: 12px 12px;
+  }
+
+}
+
+.book_image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+.book_data {
+  display: flex;
+  flex-direction: column;
+  /* gap: 4px;
+  background-color: rgb(123, 123, 123); */
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+}
+
+.author_name {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 0;
+  background-color: #fff;
+  border-top: 1px solid black;
+}
+
+.author_name p {
+  margin: 0;
+  color: black;
+  font-weight: 600;
+}
+
+.add_new {
+  align-items: center;
+  width: 200px;
+  height: 300px;
+  font-size: 26px;
+  font-weight: 600;
+  color: rgb(210, 210, 210);
+  border: 3px solid rgb(210, 210, 210);
+  border-radius: 8px;
+}
+
+.add_new:hover {
+  background-color: rgb(130, 130, 130);
+  color: aliceblue;
+  cursor: pointer;
+}
+
+.footer {
+  background-color: rgb(4, 52, 107);
+  color: aliceblue;
+  padding: 40px;
+  text-align: center;
+  height: fit-content;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 400px;
+  padding: 16px 40px;
+}
+
+.form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 20px;
+}
+
+.form-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-control input {
+  height: 30px;
+  width: 180px;
+  padding: 0 12px;
+}
+
+.btn-modal {
+  margin: 12px 0 0 0;
+  height: 40px;
+  background-color: coral;
+  border: 1px solid rgb(154, 69, 0);
+  border-radius: 6px;
+}
+
+.loan_form {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px 24px 24px;
+  box-shadow: 0 8px 4px #0003;
+  border: 1px solid rgb(220, 220, 220);
+  border-radius: 12px;
+  width: 420px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .add_loan {
+      margin: 12px 0 0 0;
+      height: 40px;
+      background-color: coral;
+      border: 1px solid rgb(154, 69, 0);
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+    }
+  }
+}
+
+.borrowed_books {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 280px;
+  padding: 32px 32px;
+  background-color: rgb(239, 239, 239);
+  border: 1px solid rgb(209, 209, 209);
+  border-radius: 8px;
+
+  h5 {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.books_on_loan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+
+  h3 {
+    margin: 0;
+  }
+
+  .list_loaned_books {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
