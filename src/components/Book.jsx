@@ -7,7 +7,9 @@ export default function Book({
   id,
   selected,
   onSelect,
+  onViewDetails,
   loaned,
+  author,
 }) {
   return (
     <div className="book_container" onClick={onSelect}>
@@ -22,7 +24,12 @@ export default function Book({
         <img className="book_image" src={url} />
         <div className="book_data">
           <div className="author_name">
-            <p>${price}</p>
+            <p>{author}</p>
+            <a href="#" onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onViewDetails?.();
+            }}>Details</a>
           </div>
         </div>
       </div>

@@ -1,6 +1,8 @@
 import Book from "./components/Book";
 import Modal from "./components/Modal";
 import AddNewForm from "./components/AddNewForm";
+import BookDetails from "./components/BookDetails";
+import SimilarBooks from "./components/SimilarBooks";
 import EditBookForm from "./components/EditBookForm";
 import WebHeader from "./components/WebHeader";
 import WebFooter from "./components/WebFooter";
@@ -87,9 +89,15 @@ function App() {
   }
 
   const [view, setView] = useState("list");
+  const [selectedBookId, setSelectedBookId] = useState(null);
 
-  function PageSwitch() {
-    setView((prev) => (prev === "list" ? "manage" : "list"));
+  function PageSwitch(targetView = null, bookId = null) {
+    if (targetView) {
+      setView(targetView);
+      setSelectedBookId(bookId);
+    } else {
+      setView((prev) => (prev === "list" ? "manage" : "list"));
+    }
     setNewBooks((prev) => prev.map((b) => ({ ...b, selected: false })));
   }
 
@@ -135,8 +143,11 @@ function App() {
                 ))}
               </select>
             </div>
-            <button className="page_switch_button" onClick={PageSwitch}>
-              {view === "list" ? "Manage Loans" : "All Books"}
+            <button
+              className="page_switch_button"
+              onClick={() => PageSwitch("manage")}
+            >
+              Manage Loans
             </button>
           </div>
           <div className="book_listing">
@@ -171,7 +182,6 @@ function App() {
                 className="add_card_delete"
                 onClick={DeleteBook}
                 disabled={!hasSelectedBook() || getSelectedBook()?.loaned}
-                title={getSelectedBook()?.loaned ? "Cannot delete a book that is currently on loan" : "Delete selected book"}
               >
                 Delete
               </button>
@@ -182,6 +192,7 @@ function App() {
                   key={book.id}
                   {...book}
                   onSelect={() => ToggleSelectionState(book.id)}
+                  onViewDetails={() => PageSwitch("details", book.id)}
                 />
               ))}
             </div>
@@ -192,8 +203,11 @@ function App() {
         <div className="manage_loan_section">
           <div className="header_actions">
             <h2 className="loan_title">Manage Loans</h2>
-            <button className="page_switch_button" onClick={PageSwitch}>
-              {view === "list" ? "Manage Loans" : "All Books"}
+            <button
+              className="page_switch_button"
+              onClick={() => PageSwitch("list")}
+            >
+              All Books
             </button>
           </div>
           <div className="loan_management">
@@ -226,6 +240,39 @@ function App() {
                     ))}{" "}
               </div>
             </div>
+          </div>
+        </div>
+      )}
+      {view === "details" && (
+        <div className="book_details">
+          <div className="header_actions">
+            <div className="book_title">
+              <p>Books / </p>
+              <div className="breadcrumb_book">
+                {selectedBookId
+                  ? newBooks.find((book) => book.id === selectedBookId)
+                      ?.title || "Book not found"
+                  : "Book Details"}
+              </div>
+            </div>
+            <button
+              className="page_switch_button"
+              onClick={() => PageSwitch("list")}
+            >
+              Back to List
+            </button>
+          </div>
+          <div className="book_detail_information">
+            {selectedBookId && (
+              <>
+                <BookDetails
+                  book={newBooks.find((book) => book.id === selectedBookId)}
+                />
+                <SimilarBooks
+                  publisherName={newBooks.find((book) => book.id === selectedBookId)?.publisher}
+                />
+              </>
+            )}
           </div>
         </div>
       )}

@@ -10,6 +10,8 @@ export default function AddNewForm({add}) {
       title: data.get("title"),
       author: data.get("author"),
       publisher: data.get("publisher"),
+      language: data.get("language"),
+      pages: data.get("pages"),
       price: data.get("book-price"),
       url: data.get("book-cover-url"),
       id: nanoid(),
